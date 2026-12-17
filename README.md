@@ -66,7 +66,7 @@
 ### 💡 Systems Insight
 
 <!-- START_SECTION:daily_tip -->
-> **💡 Systems Tip of the Day:** Using HTTP/2 or HTTP/3 multiplexing eliminates head-of-line blocking for concurrent network streams.
+> **💡 Systems Tip of the Day:** Safe systems code isolates `unsafe` blocks into well-tested, tightly scoped abstractions that rigorously enforce invariants.
 <!-- END_SECTION:daily_tip -->
 
 <br>
