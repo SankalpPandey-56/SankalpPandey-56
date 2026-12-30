@@ -15,6 +15,10 @@
 <a href="https://github.com/SankalpPandey-56">
   <img src="https://streak-stats.demolab.com?user=SankalpPandey-56&theme=dark&background=161b22&border=30363d&stroke=30363d&ring=D4846A&fire=D4846A&currStreakNum=D4846A&sideNums=e6edf3&currStreakLabel=D4846A&sideLabels=8b949e&dates=8b949e&timezone=Asia/Kolkata" alt="GitHub Streak Stats" />
 </a>
+<br><br>
+<!-- START_SECTION:pr_telemetry -->
+<samp>30 PRs merged · 34% merge rate</samp>
+<!-- END_SECTION:pr_telemetry -->
 </div>
 
 <!-- START_SECTION:daily_tip -->
