@@ -18,6 +18,10 @@
 &nbsp;&nbsp;&nbsp;
 <a href="https://www.instagram.com/uhm.sankalp"><img src="./assets/icon-instagram.svg" width="24" height="24" alt="Instagram" /></a>
 <br><br>
+<a href="https://github.com/SankalpPandey-56">
+  <img src="https://streak-stats.demolab.com?user=SankalpPandey-56&theme=dark&background=161b22&border=30363d&stroke=30363d&ring=D4846A&fire=D4846A&currStreakNum=D4846A&sideNums=e6edf3&currStreakLabel=D4846A&sideLabels=8b949e&dates=8b949e&timezone=Asia/Kolkata" alt="GitHub Streak Stats" />
+</a>
+<br><br>
 <!-- START_SECTION:daily_tip -->
 <samp>2026-12-30 · Rust's borrow checker guarantees memory safety and data-race prevention at compile time without requiring a garbage collector.</samp>
 <!-- END_SECTION:daily_tip -->
