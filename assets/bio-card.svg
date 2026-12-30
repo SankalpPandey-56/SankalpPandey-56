@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 184" width="650" height="184" role="img" aria-label="About Sankalp">
+  <style>
+    .bg {
+      fill: #161b22;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .line {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13.5px;
+      fill: #e6edf3;
+      text-anchor: middle;
+      opacity: 0;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .accent {
+      fill: #D4846A;
+    }
+    .l1 { animation-delay: 0.10s; }
+    .l2 { animation-delay: 0.25s; }
+    .l3 { animation-delay: 0.40s; }
+    .l4 { animation-delay: 0.55s; }
+    .l5 { animation-delay: 0.70s; }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .line {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="649" height="183" rx="8" class="bg" />
+
+  <text x="325" y="42" class="line l1">🎓 First year @ Newton School of Technology, ADYPU</text>
+  <text x="325" y="72" class="line l2">💻 Python <tspan class="accent">•</tspan> JavaScript <tspan class="accent">•</tspan> Go <tspan class="accent">•</tspan> C++ <tspan class="accent">•</tspan> Learning Rust right now</text>
+  <text x="325" y="102" class="line l3">🌍 Open Source: Kestra <tspan class="accent">•</tspan> Supabase</text>
+  <text x="325" y="132" class="line l4">🎮 Grinding games instead of touching grass <tspan class="accent">•</tspan> 🤖 Robotics enthusiast</text>
+  <text x="325" y="162" class="line l5">🎧 Music - I can literally listen to any form of music</text>
+</svg>
