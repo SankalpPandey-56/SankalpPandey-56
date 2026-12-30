@@ -7,7 +7,7 @@
     💻 Python • JavaScript • Go • C++ • Learning Rust right now
     🌍 Open Source: Kestra • Supabase
     🎮 Grinding games instead of touching grass • 🤖 Robotics enthusiast
-    🎧 I can literally listen to anything
+    🎧 Music - I can literally listen to any form of music
 </pre>
 <br>
 <img src="./assets/pixel_cat.gif" height="40" alt="Roaming pixel cat" />
@@ -17,4 +17,8 @@
 <a href="https://www.linkedin.com/in/sankalp-pandey-20361b41a/"><img src="./assets/icon-linkedin.svg" width="24" height="24" alt="LinkedIn" /></a>
 &nbsp;&nbsp;&nbsp;
 <a href="https://www.instagram.com/uhm.sankalp"><img src="./assets/icon-instagram.svg" width="24" height="24" alt="Instagram" /></a>
+<br><br>
+<!-- START_SECTION:daily_tip -->
+<samp>2026-12-30 · Rust's borrow checker guarantees memory safety and data-race prevention at compile time without requiring a garbage collector.</samp>
+<!-- END_SECTION:daily_tip -->
 </div>
