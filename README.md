@@ -1,6 +1,6 @@
 <div align="left">
 <img src="./assets/minecraft_spin.gif" width="22%" align="right" alt="3D rotating Minecraft character" />
-<img src="https://readme-typing-svg.demolab.com?font=Inconsolata&weight=500&size=46&duration=3200&pause=500&color=D4846A&center=false&vCenter=true&repeat=false&width=900&height=105&lines=Hey%2C+I%27m+Sankalp" width="74%" alt="Hey, I'm Sankalp" />
+<img src="https://readme-typing-svg.demolab.com?font=Inconsolata&weight=500&size=46&duration=3200&pause=500&color=D4846A&center=true&vCenter=true&repeat=false&width=900&height=105&lines=Hey%2C+I%27m+Sankalp" width="74%" alt="Hey, I'm Sankalp" />
 <br>
 <img src="./assets/bio-card.svg" width="74%" alt="About Sankalp" />
 <br><br>
