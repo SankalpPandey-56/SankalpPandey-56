@@ -2,14 +2,8 @@
 <img src="https://readme-typing-svg.demolab.com?font=Inconsolata&weight=500&size=46&duration=3200&pause=500&color=D4846A&center=true&vCenter=true&repeat=false&width=900&height=110&lines=Hey%2C+I%27m+Sankalp" width="100%" alt="Hey, I'm Sankalp" />
 <br>
 <img src="./assets/minecraft_spin.gif" width="20%" align="right" alt="3D rotating Minecraft character" />
-<pre>
-    🎓 First year @ Newton School of Technology, ADYPU
-    💻 Python • JavaScript • Go • C++ • Learning Rust right now
-    🌍 Open Source: Kestra • Supabase
-    🎮 Grinding games instead of touching grass • 🤖 Robotics enthusiast
-    🎧 Music - I can literally listen to any form of music
-</pre>
-<br>
+<img src="./assets/bio-card.svg" width="76%" alt="About Sankalp" />
+<br><br>
 <img src="./assets/pixel_cat.gif" height="40" alt="Roaming pixel cat" />
 <br><br>
 <a href="https://sankalp-portfolio-eta.vercel.app/"><img src="./assets/icon-web.svg" width="24" height="24" alt="Portfolio" /></a>
