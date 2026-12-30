@@ -43,9 +43,7 @@ REPO_DESCRIPTIONS = {
 
 def get_daily_tip():
     now = datetime.datetime.now(datetime.timezone.utc)
-    day_of_year = now.timetuple().tm_yday
-    tip = TIPS[day_of_year % len(TIPS)]
-    return f"<samp>{now.strftime('%Y-%m-%d')} · {tip}</samp>"
+    return f"<!-- daily-sync: {now.strftime('%Y-%m-%d')} -->"
 
 def get_pr_telemetry():
     token = os.environ.get("GITHUB_TOKEN")
