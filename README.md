@@ -1,8 +1,8 @@
 <div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Inconsolata&weight=500&size=46&duration=3200&pause=500&color=D4846A&center=true&vCenter=true&repeat=false&width=900&height=110&lines=Hey%2C+I%27m+Sankalp" width="100%" alt="Hey, I'm Sankalp" />
+<img src="./assets/minecraft_spin.gif" width="22%" align="right" alt="3D rotating Minecraft character" />
+<img src="https://readme-typing-svg.demolab.com?font=Inconsolata&weight=500&size=46&duration=3200&pause=500&color=D4846A&center=true&vCenter=true&repeat=false&width=900&height=110&lines=Hey%2C+I%27m+Sankalp" width="74%" alt="Hey, I'm Sankalp" />
 <br>
-<img src="./assets/minecraft_spin.gif" width="20%" align="right" alt="3D rotating Minecraft character" />
-<img src="./assets/bio-card.svg" width="76%" alt="About Sankalp" />
+<img src="./assets/bio-card.svg" width="74%" alt="About Sankalp" />
 <br><br>
 <img src="./assets/pixel_cat.gif" height="40" alt="Roaming pixel cat" />
 <br><br>
