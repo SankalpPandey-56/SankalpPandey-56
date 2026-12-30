@@ -47,71 +47,65 @@ def get_daily_tip():
 
 PR_SVG_PATH = os.path.join(os.path.dirname(__file__), "..", "assets", "pr-stats.svg")
 
-def render_pr_svg(merged):
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 40" width="260" height="40" role="img" aria-label="{merged} PRs merged">
+def render_pr_svg(merged, ratio):
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 112" width="495" height="112" role="img" aria-label="OS Stats: {merged} PRs merged, {ratio}% merge rate">
   <style>
-    .pill {{
+    .bg {{
       fill: #161b22;
       stroke: #30363d;
       stroke-width: 1;
-      animation: borderPulse 4.5s ease-in-out infinite;
     }}
-    .pulse-ring {{
-      fill: none;
-      stroke: #D4846A;
-      stroke-width: 1.5;
-      transform-origin: 24px 20px;
-      animation: ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    .divider {{
+      stroke: #30363d;
+      stroke-width: 1;
     }}
-    .dot {{
-      fill: #D4846A;
-    }}
-    .merge-icon {{
-      fill: none;
-      stroke: #D4846A;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }}
-    .txt {{
+    .header {{
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 13px;
-      fill: #e6edf3;
-      animation: fadeIn 0.6s ease-out forwards;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      fill: #8b949e;
+      text-anchor: middle;
+      opacity: 0;
+      animation: fadeUp 0.45s ease-out 0.05s forwards;
     }}
     .num {{
-      fill: #D4846A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 26px;
       font-weight: 700;
+      text-anchor: middle;
+      opacity: 0;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
     }}
-    @keyframes ring {{
-      0% {{ transform: scale(0.8); opacity: 0.9; }}
-      70% {{ transform: scale(2.1); opacity: 0; }}
-      100% {{ transform: scale(2.1); opacity: 0; }}
+    .num-white {{ fill: #e6edf3; }}
+    .num-accent {{ fill: #D4846A; }}
+    .label {{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      fill: #8b949e;
+      text-anchor: middle;
+      opacity: 0;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
     }}
-    @keyframes borderPulse {{
-      0%, 100% {{ stroke: #30363d; }}
-      50% {{ stroke: #D4846A; stroke-opacity: 0.55; }}
-    }}
-    @keyframes fadeIn {{
-      from {{ opacity: 0; transform: translateY(3px); }}
+    @keyframes fadeUp {{
+      from {{ opacity: 0; transform: translateY(4px); }}
       to {{ opacity: 1; transform: translateY(0); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
-      .pill, .pulse-ring, .txt {{ animation: none; }}
-      .pulse-ring {{ opacity: 0; }}
+      .header, .num, .label {{ animation: none; opacity: 1; }}
     }}
   </style>
-  <rect x="0.5" y="0.5" width="259" height="39" rx="20" class="pill" />
-  <circle cx="24" cy="20" r="4" class="pulse-ring" />
-  <circle cx="24" cy="20" r="3.5" class="dot" />
-  <g transform="translate(38, 12)" class="merge-icon">
-    <circle cx="4" cy="4" r="2.2" />
-    <circle cx="4" cy="12" r="2.2" />
-    <circle cx="12" cy="12" r="2.2" />
-    <path d="M4 6.2v3.6" />
-    <path d="M6.2 4h3.3a2.5 2.5 0 0 1 2.5 2.5v3.3" />
-  </g>
-  <text x="64" y="24.5" class="txt"><tspan class="num">{merged}</tspan> PRs merged</text>
+
+  <rect x="0.5" y="0.5" width="494" height="111" rx="5" class="bg" />
+  <text x="247.5" y="25" class="header">OS STATS</text>
+
+  <line x1="247.5" y1="38" x2="247.5" y2="96" class="divider" />
+
+  <text x="124" y="68" class="num num-white">{merged}</text>
+  <text x="124" y="90" class="label">Total PRs Merged</text>
+
+  <text x="371" y="68" class="num num-accent">{ratio}%</text>
+  <text x="371" y="90" class="label">Merge Rate</text>
 </svg>
 """
     os.makedirs(os.path.dirname(PR_SVG_PATH), exist_ok=True)
@@ -130,9 +124,11 @@ def get_pr_telemetry():
             return json.loads(resp.read().decode("utf-8"))
 
     try:
+        total = fetch_json(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr")["total_count"]
         merged = fetch_json(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr+is:merged")["total_count"]
-        render_pr_svg(merged)
-        return '<img src="./assets/pr-stats.svg" alt="Merged PRs" />'
+        ratio = round((merged / total * 100)) if total > 0 else 0
+        render_pr_svg(merged, ratio)
+        return '<img src="./assets/pr-stats.svg" alt="OS Stats" />'
     except Exception as e:
         print(f"PR telemetry fetch failed: {e}")
         return None
