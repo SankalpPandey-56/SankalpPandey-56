@@ -65,4 +65,4 @@ jobs:
           commit_user_name: "SankalpPandey-56"
           commit_user_email: "sankalppandey.56@gmail.com"
           commit_author: "SankalpPandey-56 <sankalppandey.56@gmail.com>"
-          file_pattern: "README.md data/contributions.json contrib-heatmap.svg github-contribution-grid-snake*.svg"
+          file_pattern: "README.md data/contributions.json contrib-heatmap.svg assets/pr-stats.svg github-contribution-grid-snake*.svg"

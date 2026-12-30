@@ -45,6 +45,79 @@ def get_daily_tip():
     now = datetime.datetime.now(datetime.timezone.utc)
     return f"<!-- daily-sync: {now.strftime('%Y-%m-%d')} -->"
 
+PR_SVG_PATH = os.path.join(os.path.dirname(__file__), "..", "assets", "pr-stats.svg")
+
+def render_pr_svg(merged):
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 40" width="260" height="40" role="img" aria-label="{merged} PRs merged">
+  <style>
+    .pill {{
+      fill: #161b22;
+      stroke: #30363d;
+      stroke-width: 1;
+      animation: borderPulse 4.5s ease-in-out infinite;
+    }}
+    .pulse-ring {{
+      fill: none;
+      stroke: #D4846A;
+      stroke-width: 1.5;
+      transform-origin: 24px 20px;
+      animation: ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }}
+    .dot {{
+      fill: #D4846A;
+    }}
+    .merge-icon {{
+      fill: none;
+      stroke: #D4846A;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }}
+    .txt {{
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      fill: #e6edf3;
+      animation: fadeIn 0.6s ease-out forwards;
+    }}
+    .num {{
+      fill: #D4846A;
+      font-weight: 700;
+    }}
+    @keyframes ring {{
+      0% {{ transform: scale(0.8); opacity: 0.9; }}
+      70% {{ transform: scale(2.1); opacity: 0; }}
+      100% {{ transform: scale(2.1); opacity: 0; }}
+    }}
+    @keyframes borderPulse {{
+      0%, 100% {{ stroke: #30363d; }}
+      50% {{ stroke: #D4846A; stroke-opacity: 0.55; }}
+    }}
+    @keyframes fadeIn {{
+      from {{ opacity: 0; transform: translateY(3px); }}
+      to {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .pill, .pulse-ring, .txt {{ animation: none; }}
+      .pulse-ring {{ opacity: 0; }}
+    }}
+  </style>
+  <rect x="0.5" y="0.5" width="259" height="39" rx="20" class="pill" />
+  <circle cx="24" cy="20" r="4" class="pulse-ring" />
+  <circle cx="24" cy="20" r="3.5" class="dot" />
+  <g transform="translate(38, 12)" class="merge-icon">
+    <circle cx="4" cy="4" r="2.2" />
+    <circle cx="4" cy="12" r="2.2" />
+    <circle cx="12" cy="12" r="2.2" />
+    <path d="M4 6.2v3.6" />
+    <path d="M6.2 4h3.3a2.5 2.5 0 0 1 2.5 2.5v3.3" />
+  </g>
+  <text x="64" y="24.5" class="txt"><tspan class="num">{merged}</tspan> PRs merged</text>
+</svg>
+"""
+    os.makedirs(os.path.dirname(PR_SVG_PATH), exist_ok=True)
+    with open(PR_SVG_PATH, "w", encoding="utf-8") as f:
+        f.write(svg)
+
 def get_pr_telemetry():
     token = os.environ.get("GITHUB_TOKEN")
     headers = {"User-Agent": f"{USERNAME}-profile-updater"}
@@ -57,10 +130,9 @@ def get_pr_telemetry():
             return json.loads(resp.read().decode("utf-8"))
 
     try:
-        total = fetch_json(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr")["total_count"]
         merged = fetch_json(f"https://api.github.com/search/issues?q=author:{USERNAME}+type:pr+is:merged")["total_count"]
-        ratio = round((merged / total * 100)) if total > 0 else 0
-        return f"<samp>{merged} PRs merged · {ratio}% merge rate</samp>"
+        render_pr_svg(merged)
+        return '<img src="./assets/pr-stats.svg" alt="Merged PRs" />'
     except Exception as e:
         print(f"PR telemetry fetch failed: {e}")
         return None

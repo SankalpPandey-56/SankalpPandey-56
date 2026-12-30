@@ -17,7 +17,7 @@
 </a>
 <br><br>
 <!-- START_SECTION:pr_telemetry -->
-<samp>30 PRs merged · 34% merge rate</samp>
+<img src="./assets/pr-stats.svg" alt="Merged PRs" />
 <!-- END_SECTION:pr_telemetry -->
 </div>
 
