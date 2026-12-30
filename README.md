@@ -21,7 +21,7 @@
 </a>
 <br>
 <!-- START_SECTION:pr_telemetry -->
-<img src="./assets/pr-stats.svg" width="62%" alt="OS Stats" />
+<img src="./assets/pr-stats.svg" alt="OS Stats" />
 <!-- END_SECTION:pr_telemetry -->
 </div>
 
