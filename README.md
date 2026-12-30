@@ -28,14 +28,6 @@
 ### Open Source Contributions
 [![Contributor](https://img.shields.io/badge/5%20PRs%20MERGED-KESTRA-1F232C?style=for-the-badge&logo=github&logoColor=200062&labelColor=CDC5FF)](https://github.com/search?q=is%3Apr+author%3ASankalpPandey-56+org%3Akestra-io&type=pullrequests)
 
-### GitHub Achievements
-<a href="https://github.com/SankalpPandey-56?tab=achievements">
-  <img src="https://github.githubassets.com/assets/pull-shark-bronze-a37accb528d1.png" width="52" alt="Pull Shark (Bronze)" title="Pull Shark (Bronze)" />
-  <img src="https://github.githubassets.com/assets/galaxy-brain-default-847262c21056.png" width="52" alt="Galaxy Brain" title="Galaxy Brain" />
-  <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="52" alt="YOLO" title="YOLO" />
-  <img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="52" alt="Quickdraw" title="Quickdraw" />
-</a>
-
 <!-- START_SECTION:daily_tip -->
 <!-- daily-sync: 2026-12-30 -->
 <!-- END_SECTION:daily_tip -->
